@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded purple button background, matching the purple buttons in the specification
+     screenshots. The ripple keeps the tap feedback that a flat shape would lose. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33FFFFFF">
+
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <solid android:color="@color/purple" />
+        </shape>
+    </item>
+
+</ripple>
