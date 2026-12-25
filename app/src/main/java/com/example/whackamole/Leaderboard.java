@@ -13,14 +13,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
-/**
- * Holds the five best scores of the game and keeps them on disk.
- *
- * <p>There is only ever one leaderboard, so it is a singleton: every activity talks to
- * {@link #getInstance()} instead of creating its own copy. The scores are written to
- * SharedPreferences on every update, which means the leaderboard survives the app being closed
- * and the device being restarted.</p>
- */
+/** The five best scores, saved to SharedPreferences so they survive a restart. */
 public class Leaderboard {
 
     private static final String TAG = "Leaderboard";
@@ -41,19 +34,13 @@ public class Leaderboard {
         leaderboard = new ArrayList<>();
     }
 
-    /**
-     * Remembers the application context so the shared preferences can be reached from anywhere.
-     * Called once from {@link WhackAMoleApp#onCreate()}.
-     */
+    // Called once from WhackAMoleApp.onCreate.
     public static void attachContext(Context context) {
         if (appContext == null) {
             appContext = context.getApplicationContext();
         }
     }
 
-    /**
-     * @return the one and only leaderboard, restored from disk the first time it is asked for
-     */
     public static Leaderboard getInstance() {
         if (leaderboardInstance == null) {
             leaderboardInstance = new Leaderboard();
@@ -62,10 +49,7 @@ public class Leaderboard {
         return leaderboardInstance;
     }
 
-    /**
-     * Adds a finished game to the leaderboard, keeps the list sorted from highest to lowest score
-     * and drops anything below the top five.
-     */
+    // Add the new result, keep the list sorted and drop anything below the top five.
     public void updateLeaderboard(Player newPlayer) {
         if (newPlayer == null) {
             return;
@@ -83,10 +67,7 @@ public class Leaderboard {
         save();
     }
 
-    /**
-     * @return the stored scores, best first; the caller gets its own copy so it cannot corrupt the
-     *         leaderboard by accident
-     */
+    // Copy, so the caller cannot change the stored list.
     public ArrayList<Player> getLeaderboard() {
         return new ArrayList<>(leaderboard);
     }

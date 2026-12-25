@@ -13,15 +13,8 @@ import java.util.ArrayList;
 import java.util.Random;
 
 /**
- * All of the rules of Whack-a-Mole live here.
- *
- * <p>The class owns the 30 second countdown, the loop that pops a mole out of a random hole and the
- * current score. It deliberately knows nothing about layouts: the activity hands it the nine
- * ImageViews and the two TextViews, and it keeps them up to date.</p>
- *
- * <p>Timing uses a {@link Handler} plus a {@link CountDownTimer} rather than {@code Thread.sleep()}
- * or a plain {@code Timer}, because both of those either block the UI thread or need extra
- * synchronisation to touch views safely.</p>
+ * Game rules: the countdown, the mole loop and the score. The activity passes in the nine
+ * ImageViews and the two TextViews, so this class never touches a layout.
  */
 public class GameLogic {
 
@@ -42,12 +35,6 @@ public class GameLogic {
     private boolean isGameRunning;
     private final Context context;
 
-    /**
-     * @param context      the running GameActivity, used to start the next screen when time is up
-     * @param moleViews    the nine ImageViews of the 3 x 3 board, in reading order
-     * @param scoreText    the TextView that shows "Score: n"
-     * @param timerText    the TextView that shows "Timer: n"
-     */
     public GameLogic(Context context, ArrayList<ImageView> moleViews, TextView scoreText,
                      TextView timerText) {
         this.context = context;
@@ -77,7 +64,7 @@ public class GameLogic {
         };
     }
 
-    /** Resets the score, starts the countdown and starts popping moles out of the holes. */
+    // Reset the score, start the countdown and start the mole loop.
     public void startGame() {
         currentScore = 0;
         isGameRunning = true;
@@ -90,7 +77,7 @@ public class GameLogic {
         startMoleLoop();
     }
 
-    /** Thirty ticks, one per second; when the last tick fires the game is over. */
+    // 30 seconds, one tick per second.
     public void startTimer() {
         if (gameTimer != null) {
             gameTimer.cancel();
@@ -112,18 +99,18 @@ public class GameLogic {
         gameTimer.start();
     }
 
-    /** Schedules the repeating runnable that moves the mole from hole to hole. */
+    // Start the loop that moves the mole from hole to hole.
     public void startMoleLoop() {
         moleHandler.removeCallbacks(moleRunnable);
         moleHandler.postDelayed(moleRunnable, FIRST_MOLE_DELAY);
     }
 
-    /** Stops the mole loop; safe to call more than once. */
+    // Removing the same callback twice is harmless.
     public void stopMoleLoop() {
         moleHandler.removeCallbacks(moleRunnable);
     }
 
-    /** Draws a mole in the given hole. */
+    // Show the mole in one hole.
     public void showMole(int index) {
         if (index < 0 || index >= moles.size()) {
             return;
@@ -134,7 +121,7 @@ public class GameLogic {
         currentMoleIndex = index;
     }
 
-    /** Takes the mole off the board again, if there is one. */
+    // Hide whichever mole is currently up.
     public void hideMole() {
         if (currentMoleIndex < 0 || currentMoleIndex >= moles.size()) {
             return;
@@ -145,17 +132,13 @@ public class GameLogic {
         currentMoleIndex = -1;
     }
 
-    /** Refreshes the score label; called every time the score changes. */
+    // Refresh the score label.
     public void updateScoreText() {
         scoreTextView.setText(context.getString(R.string.score_format, currentScore));
     }
 
-    /**
-     * Called by the activity when the player touches one of the nine holes. Only a hole that
-     * currently holds a mole scores a point.
-     *
-     * @param index the hole that was tapped, 0 to 8
-     */
+    // Tapping a hole only scores if a mole is actually in it.
+
     public void onMoleTapped(int index) {
         if (!isGameRunning || index < 0 || index >= moles.size()) {
             return;
@@ -172,10 +155,8 @@ public class GameLogic {
         return isGameRunning;
     }
 
-    /**
-     * Stops every scheduled callback. The GameActivity calls this when it is destroyed so that a
-     * finished screen can never keep posting mole updates.
-     */
+    // Called from GameActivity.onDestroy so a dead screen cannot keep posting updates.
+
     public void dispose() {
         isGameRunning = false;
         stopMoleLoop();
@@ -185,7 +166,7 @@ public class GameLogic {
         }
     }
 
-    /** Picks a hole at random, avoiding the hole the mole is standing in right now. */
+    // Pick a hole, never the one that is already occupied.
     private int pickRandomIndex() {
         int index = random.nextInt(moles.size());
         if (moles.size() > 1 && index == currentMoleIndex) {
@@ -206,7 +187,7 @@ public class GameLogic {
         timerTextView.setText(context.getString(R.string.timer_format, timeRemaining));
     }
 
-    /** Stops the clocks, clears the board and hands the score over to the PlayerActivity. */
+    // Stop everything, then pass the score to PlayerActivity.
     private void endGame() {
         isGameRunning = false;
         stopMoleLoop();

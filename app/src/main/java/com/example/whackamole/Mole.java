@@ -2,22 +2,13 @@ package com.example.whackamole;
 
 import android.widget.ImageView;
 
-/**
- * Represents a single mole hole on the 3 x 3 game board.
- *
- * <p>A mole is either visible (the mole picture is shown) or hidden (the empty hole picture is
- * shown). The image switching is driven by {@link GameLogic}; this class only holds the state.</p>
- */
+/** One hole on the 3 x 3 board: its index, its ImageView and whether a mole is up. */
 public class Mole {
 
     private final int index;
     private final ImageView imageView;
     private boolean isVisible;
 
-    /**
-     * @param index     position on the board, 0 (top left) to 8 (bottom right)
-     * @param imageView the ImageView that draws this hole
-     */
     public Mole(int index, ImageView imageView) {
         this.index = index;
         this.imageView = imageView;
