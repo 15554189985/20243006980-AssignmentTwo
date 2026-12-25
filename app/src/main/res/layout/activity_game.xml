@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GameActivity: title + timer/score strip on top, then the 3 x 3 board of mole holes. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="3"
+            android:contentDescription="@string/title_description"
+            android:paddingTop="20dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_wakamole_text" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_timer_text"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/timer_zero"
+                android:textAppearance="?android:attr/textAppearanceLarge" />
+
+            <TextView
+                android:id="@+id/tv_score_text"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/score_zero"
+                android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Row 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_without_mole_01"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="@string/mole_hole"
+                android:padding="2dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/img_without_mole" />
+
+            <ImageView
+                android:id="@+id/iv_without_mole_02"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="@string/mole_hole"
+                android:padding="2dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/img_without_mole" />
+
+            <ImageView
+                android:id="@+id/iv_without_mole_03"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="@string/mole_hole"
+                android:padding="2dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/img_without_mole" />
+
+        </LinearLayout>
+
+        <!-- Row 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_without_mole_04"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="@string/mole_hole"
+                android:padding="2dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/img_without_mole" />
+
+            <ImageView
+                android:id="@+id/iv_without_mole_05"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="@string/mole_hole"
+                android:padding="2dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/img_without_mole" />
+
+            <ImageView
+                android:id="@+id/iv_without_mole_06"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="@string/mole_hole"
+                android:padding="2dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/img_without_mole" />
+
+        </LinearLayout>
+
+        <!-- Row 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_without_mole_07"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="@string/mole_hole"
+                android:padding="2dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/img_without_mole" />
+
+            <ImageView
+                android:id="@+id/iv_without_mole_08"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="@string/mole_hole"
+                android:padding="2dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/img_without_mole" />
+
+            <ImageView
+                android:id="@+id/iv_without_mole_09"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="@string/mole_hole"
+                android:padding="2dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/img_without_mole" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
