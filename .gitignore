@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Gradle / Android build output
+/app/build/
+
+# Local emulator test screenshots
+/screens/
